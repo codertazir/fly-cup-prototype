@@ -10,33 +10,91 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as LocationsRouteImport } from './routes/locations'
+import { Route as MenuRouteImport } from './routes/menu'
+import { Route as ArIndexRouteImport } from './routes/ar/index'
+import { Route as ArLocationsRouteImport } from './routes/ar/locations'
+import { Route as ArMenuRouteImport } from './routes/ar/menu'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LocationsRoute = LocationsRouteImport.update({
+  id: '/locations',
+  path: '/locations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MenuRoute = MenuRouteImport.update({
+  id: '/menu',
+  path: '/menu',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArIndexRoute = ArIndexRouteImport.update({
+  id: '/ar/',
+  path: '/ar/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArLocationsRoute = ArLocationsRouteImport.update({
+  id: '/ar/locations',
+  path: '/ar/locations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArMenuRoute = ArMenuRouteImport.update({
+  id: '/ar/menu',
+  path: '/ar/menu',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/locations': typeof LocationsRoute
+  '/menu': typeof MenuRoute
+  '/ar/locations': typeof ArLocationsRoute
+  '/ar/menu': typeof ArMenuRoute
+  '/ar/': typeof ArIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/locations': typeof LocationsRoute
+  '/menu': typeof MenuRoute
+  '/ar/locations': typeof ArLocationsRoute
+  '/ar/menu': typeof ArMenuRoute
+  '/ar': typeof ArIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/locations': typeof LocationsRoute
+  '/menu': typeof MenuRoute
+  '/ar/locations': typeof ArLocationsRoute
+  '/ar/menu': typeof ArMenuRoute
+  '/ar/': typeof ArIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    '/' | '/locations' | '/menu' | '/ar/locations' | '/ar/menu' | '/ar/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/locations' | '/menu' | '/ar/locations' | '/ar/menu' | '/ar'
+  id:
+    | '__root__'
+    | '/'
+    | '/locations'
+    | '/menu'
+    | '/ar/locations'
+    | '/ar/menu'
+    | '/ar/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  LocationsRoute: typeof LocationsRoute
+  MenuRoute: typeof MenuRoute
+  ArLocationsRoute: typeof ArLocationsRoute
+  ArMenuRoute: typeof ArMenuRoute
+  ArIndexRoute: typeof ArIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +106,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/locations': {
+      id: '/locations'
+      path: '/locations'
+      fullPath: '/locations'
+      preLoaderRoute: typeof LocationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/menu': {
+      id: '/menu'
+      path: '/menu'
+      fullPath: '/menu'
+      preLoaderRoute: typeof MenuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/': {
+      id: '/ar/'
+      path: '/ar'
+      fullPath: '/ar/'
+      preLoaderRoute: typeof ArIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/locations': {
+      id: '/ar/locations'
+      path: '/ar/locations'
+      fullPath: '/ar/locations'
+      preLoaderRoute: typeof ArLocationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/menu': {
+      id: '/ar/menu'
+      path: '/ar/menu'
+      fullPath: '/ar/menu'
+      preLoaderRoute: typeof ArMenuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  LocationsRoute: LocationsRoute,
+  MenuRoute: MenuRoute,
+  ArLocationsRoute: ArLocationsRoute,
+  ArMenuRoute: ArMenuRoute,
+  ArIndexRoute: ArIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All visitor-facing copy, branch details and menu items live in `src/lib/site-content.ts` as `{ en, ar }` pairs; components never hard-code text. Why: one place to edit, and both languages stay in step.
+- Each page is a shared component in `src/components/site/` taking `lang`; English routes sit at the root and Arabic routes mirror them under `src/routes/ar/`. Add a page to `paths` in `src/lib/i18n.ts` and create both route files. Why: language is in the URL so it server-renders with the right `lang`/`dir` and is crawlable.
+- Photos are Lovable CDN pointers in `src/assets/*.asset.json`, imported and read via `.url`. Why: keeps media out of the repo.
