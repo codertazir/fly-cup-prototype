@@ -1,17 +1,53 @@
+import signatureCup from "@/assets/fly-cup-signature-cup.asset.json";
+import imgBerryCheesecake from "@/assets/menu/berry-cheesecake.asset.json";
+import imgChocolateCookies from "@/assets/menu/chocolate-cookies.asset.json";
+import imgChocolateDoughnut from "@/assets/menu/chocolate-doughnut.asset.json";
+import imgColdColombianV60 from "@/assets/menu/cold-colombian-v60.asset.json";
+import imgColdEthiopianV60 from "@/assets/menu/cold-ethiopian-v60.asset.json";
+import imgColdHibiscus from "@/assets/menu/cold-hibiscus.asset.json";
+import imgCrunchyCaramel from "@/assets/menu/crunchy-caramel.asset.json";
+import imgHotColombianV60 from "@/assets/menu/hot-colombian-v60.asset.json";
+import imgHotEthiopianV60 from "@/assets/menu/hot-ethiopian-v60.asset.json";
+import imgIcedCoffeeDay from "@/assets/menu/iced-coffee-day.asset.json";
+import imgKinderCake from "@/assets/menu/kinder-cake.asset.json";
+import imgLondonMatildaCaramelCake from "@/assets/menu/london-matilda-caramel-cake.asset.json";
+import imgMagicPecan from "@/assets/menu/magic-pecan.asset.json";
+import imgMangoTrifle from "@/assets/menu/mango-trifle.asset.json";
+import imgNewYorkCookies from "@/assets/menu/new-york-cookies.asset.json";
+import imgPecanCake from "@/assets/menu/pecan-cake.asset.json";
+import imgScoopCookies from "@/assets/menu/scoop-cookies.asset.json";
+import imgTodaysCoffee from "@/assets/menu/todays-coffee.asset.json";
 import type { Lang, Localized, PageKey } from "./i18n";
 
 export const INSTAGRAM_URL = "https://www.instagram.com/fly_cup7/";
 export const INSTAGRAM_HANDLE = "@fly_cup7";
 export const DELIVERY_URL =
-  "https://hungerstation.com/sa-en/restaurants/regions/al-jubail/al-jawharah/fly-cup-197967";
+  "https://hungerstation.com/sa-en/restaurants/regions/al-jubail/jubail-city-center/fly-cup-197967";
+/** Saudi riyal sign (U+20C1); the "Saudi Riyal" web font in styles.css draws it. */
+export const CURRENCY_SIGN = "\u20C1";
+
+/** Sections of the home page, in page order; the header and footer link to them. */
+export const homeSections = [
+  { id: "spotlight", label: { en: "Spotlight", ar: "الأبرز" } },
+  { id: "menu", label: { en: "Menu", ar: "المنيو" } },
+  { id: "instagram", label: { en: "Instagram", ar: "إنستقرام" } },
+  { id: "order", label: { en: "Order", ar: "اطلب" } },
+  { id: "branches", label: { en: "Branches", ar: "الفروع" } },
+] as const;
 
 export const ui = {
   brand: { en: "Fly Cup", ar: "فلاي كب" },
-  nav: {
-    home: { en: "Home", ar: "الرئيسية" },
-    menu: { en: "Menu", ar: "المنيو" },
-    locations: { en: "Branches", ar: "الفروع" },
-  },
+  home: { en: "Home", ar: "الرئيسية" },
+  openNav: { en: "Open navigation", ar: "افتح القائمة" },
+  scroll: { en: "Scroll", ar: "مرّر للأسفل" },
+  spotlightEyebrow: { en: "In the spotlight", ar: "تحت الأضواء" },
+  spotlightBadge: { en: "The trend", ar: "الترند" },
+  spotlightCta: { en: "See it on the menu", ar: "شوفه في المنيو" },
+  viewFullMenu: { en: "View full menu", ar: "تصفّح المنيو كاملاً" },
+  calories: { en: "Calories", ar: "سعرة حرارية" },
+  menuCategories: { en: "Menu categories", ar: "أقسام المنيو" },
+  footerExplore: { en: "Explore", ar: "تصفّح" },
+  footerRights: { en: "© Fly Cup. All rights reserved.", ar: "© فلاي كب. جميع الحقوق محفوظة." },
   switchLabel: { en: "العربية", ar: "English" },
   heroEyebrow: { en: "Specialty coffee · Jubail", ar: "قهوة مختصة · الجبيل" },
   heroTitle: { en: "Take it on the fly.", ar: "قهوتك على الطاير." },
@@ -32,7 +68,6 @@ export const ui = {
     en: "A short list of what people come back for.",
     ar: "قائمة قصيرة بما يعود الناس لأجله.",
   },
-  fullMenu: { en: "Full menu", ar: "المنيو كاملاً" },
   carTitle: { en: "Order on your way. We hand it over at your car.", ar: "اطلب بدربك، وفي السيارة نسلّمك." },
   carText: {
     en: "Place your order through the Nugttah app before you arrive and stay in your seat. We bring it out to you.",
@@ -60,11 +95,9 @@ export const ui = {
     ar: "قهوة تُحضّر عند الطلب وحلى يستاهل المشاركة… أو لا.",
   },
   menuNote: {
-    en: "Prices are in Saudi riyals. Items and prices can differ between branches; ask at the counter for today's selection.",
+    en: "Prices are in Saudi riyals (\u20C1). Items and prices can differ between branches; ask at the counter for today's selection.",
     ar: "الأسعار بالريال السعودي. قد تختلف الأصناف والأسعار بين الفروع، واسأل عن أصناف اليوم عند الكاشير.",
   },
-  currency: { en: "SAR", ar: "ر.س" },
-  locationsTitle: { en: "Our branches", ar: "فروعنا" },
   locationsText: {
     en: "Both branches serve the same coffee and desserts. Friday mornings we open after prayers.",
     ar: "نفس القهوة ونفس الحلى في الفرعين. يوم الجمعة نفتح بعد الصلاة.",
@@ -119,54 +152,115 @@ export const branches: Branch[] = [
   },
 ];
 
-export type MenuItem = { name: Localized; description: Localized; price?: number; favourite?: true };
+export type MenuItem = {
+  id: string;
+  name: Localized;
+  description: Localized;
+  price: number;
+  calories?: number;
+  image: string;
+  /** Shown in the menu preview on the home page. */
+  favourite?: true;
+};
 export type MenuCategory = { id: string; title: Localized; items: MenuItem[] };
 
 export const menu: MenuCategory[] = [
   {
     id: "drip",
-    title: { en: "Drip coffee", ar: "القهوة المقطّرة" },
+    title: { en: "Drip Coffee", ar: "القهوة المقطّرة" },
     items: [
       {
+        id: "cold-ethiopian-v60",
         name: { en: "Cold Ethiopian V60", ar: "V60 إثيوبي بارد" },
-        description: { en: "Ethiopian beans brewed by hand to bring out their distinct notes, served over ice.", ar: "بن إثيوبي يُحضّر يدوياً لإبراز إيحاءاته المميزة، يُقدّم مع الثلج." },
+        description: {
+          en: "Drip coffee from ethiopian beans, carefully prepared to highlight its distinct flavors.",
+          ar: "قهوة مقطّرة من البن الإثيوبي، تُحضّر بعناية لإبراز نكهاتها المميزة.",
+        },
         price: 17,
+        image: imgColdEthiopianV60.url,
         favourite: true,
       },
       {
+        id: "cold-colombian-v60",
         name: { en: "Cold Colombian V60", ar: "V60 كولومبي بارد" },
-        description: { en: "Colombian beans with a balanced, rich cup, served over ice.", ar: "بن كولومبي بطعم متوازن وغني، يُقدّم مع الثلج." },
+        description: {
+          en: "Drip coffee from colombian beans, featuring a balanced taste and rich flavor.",
+          ar: "قهوة مقطّرة من البن الكولومبي، بطعم متوازن ونكهة غنية.",
+        },
         price: 17,
+        image: imgColdColombianV60.url,
       },
       {
+        id: "hot-ethiopian-v60",
         name: { en: "Hot Ethiopian V60", ar: "V60 إثيوبي حار" },
-        description: { en: "Ethiopian beans brewed by hand to bring out their distinct notes.", ar: "بن إثيوبي يُحضّر يدوياً لإبراز إيحاءاته المميزة." },
+        description: {
+          en: "Hot drip coffee from ethiopian beans, carefully prepared to highlight its distinct flavors.",
+          ar: "قهوة مقطّرة حارة من البن الإثيوبي، تُحضّر بعناية لإبراز نكهاتها المميزة.",
+        },
         price: 16,
+        image: imgHotEthiopianV60.url,
       },
       {
+        id: "hot-colombian-v60",
         name: { en: "Hot Colombian V60", ar: "V60 كولومبي حار" },
-        description: { en: "Colombian beans with a balanced, rich cup.", ar: "بن كولومبي بطعم متوازن وغني." },
+        description: {
+          en: "Hot drip coffee from colombian beans, featuring a balanced taste and rich flavor.",
+          ar: "قهوة مقطّرة حارة من البن الكولومبي، بطعم متوازن ونكهة غنية.",
+        },
         price: 16,
+        image: imgHotColombianV60.url,
       },
     ],
   },
   {
-    id: "daily",
-    title: { en: "Coffee of the day & coolers", ar: "قهوة اليوم والمشروبات الباردة" },
+    id: "cold-coffee",
+    title: { en: "Cold Coffee", ar: "القهوة الباردة" },
     items: [
       {
-        name: { en: "Iced Coffee of the Day", ar: "قهوة اليوم باردة" },
-        description: { en: "Cold, refreshing black coffee with a rich, balanced taste.", ar: "قهوة سوداء باردة ومنعشة بطعم غني ومتوازن." },
+        id: "iced-coffee-day",
+        name: { en: "Iced Coffee Day", ar: "قهوة اليوم باردة" },
+        description: {
+          en: "Cold and refreshing black coffee, with a rich and balanced taste.",
+          ar: "قهوة سوداء باردة ومنعشة بطعم غني ومتوازن.",
+        },
         price: 12,
+        calories: 10,
+        image: imgIcedCoffeeDay.url,
         favourite: true,
       },
+    ],
+  },
+  {
+    id: "cold-beverages",
+    title: { en: "Cold Beverages", ar: "المشروبات الباردة" },
+    items: [
       {
-        name: { en: "Today's Coffee", ar: "قهوة اليوم حارة" },
-        description: { en: "Hot black coffee with a rich, balanced taste.", ar: "قهوة سوداء حارة بطعم غني ومتوازن." },
-      },
-      {
+        id: "cold-hibiscus",
         name: { en: "Cold Hibiscus", ar: "كركديه بارد" },
-        description: { en: "A chilled, refreshing hibiscus drink.", ar: "مشروب كركديه بارد ومنعش." },
+        description: {
+          en: "Cold and refreshing hibiscus drink, blended with distinct flavors that give it a rich and balanced taste.",
+          ar: "مشروب كركديه بارد ومنعش، ممزوج بنكهات مميزة تمنحه طعماً غنياً ومتوازناً.",
+        },
+        price: 17,
+        image: imgColdHibiscus.url,
+        favourite: true,
+      },
+    ],
+  },
+  {
+    id: "hot-coffee",
+    title: { en: "Hot Coffee", ar: "القهوة الحارة" },
+    items: [
+      {
+        id: "todays-coffee",
+        name: { en: "Today's Coffee", ar: "قهوة اليوم" },
+        description: {
+          en: "Hot black coffee, with a rich and balanced taste.",
+          ar: "قهوة سوداء حارة بطعم غني ومتوازن.",
+        },
+        price: 11,
+        calories: 10,
+        image: imgTodaysCoffee.url,
       },
     ],
   },
@@ -175,46 +269,134 @@ export const menu: MenuCategory[] = [
     title: { en: "Desserts", ar: "الحلى" },
     items: [
       {
-        name: { en: "Signature Fly Cup", ar: "سيجنتشر فلاي كب" },
-        description: { en: "Layers of biscuit and chilled cream with condensed milk, topped with crushed biscuit.", ar: "طبقات من البسكويت والكريمة الباردة بالحليب المكثف، يعلوها بسكويت مطحون." },
-        favourite: true,
-      },
-      {
+        id: "london-matilda-caramel-cake",
         name: { en: "London Matilda Caramel Cake", ar: "كيكة ماتيلدا لندن بالكراميل" },
-        description: { en: "Soft chocolate cake layered with cream and caramel under rich chocolate.", ar: "كيكة شوكولاتة طرية بطبقات الكريمة والكراميل، مغطاة بالشوكولاتة الغنية." },
+        description: {
+          en: "Layers of soft chocolate cake, filled with cream and caramel, and topped with rich chocolate.",
+          ar: "طبقات من كيك الشوكولاتة الطري، محشوة بالكريمة والكراميل، ومغطاة بالشوكولاتة الغنية.",
+        },
+        price: 25,
+        image: imgLondonMatildaCaramelCake.url,
         favourite: true,
       },
       {
+        id: "pecan-cake",
         name: { en: "Pecan Cake", ar: "كيكة البيكان" },
-        description: { en: "Soft pecan cake with pecan cream, topped with pecans and almonds.", ar: "كيكة بيكان طرية بكريمة البيكان، يعلوها البيكان واللوز." },
+        description: {
+          en: "Layers of soft pecan cake, filled with pecan-flavored cream, and topped with a rich layer of pecans and almonds.",
+          ar: "طبقات من كيك البيكان الطري، محشوة بكريمة البيكان، وتعلوها طبقة غنية من البيكان واللوز.",
+        },
+        price: 24,
+        image: imgPecanCake.url,
+        favourite: true,
       },
       {
+        id: "kinder-cake",
         name: { en: "Kinder Cake", ar: "كيكة كندر" },
-        description: { en: "Soft chocolate cake filled with Kinder and hazelnuts.", ar: "كيكة شوكولاتة طرية محشوة بالكندر والبندق." },
+        description: {
+          en: "Layers of soft chocolate cake, filled with kinder and hazelnuts, and topped with a rich layer of kinder.",
+          ar: "طبقات من كيك الشوكولاتة الطري، محشوة بالكندر والبندق، وتعلوها طبقة غنية من الكندر.",
+        },
+        price: 23,
+        image: imgKinderCake.url,
       },
       {
+        id: "signature",
+        name: { en: "Signature Fly Cup", ar: "سيجنتشر فلاي كب" },
+        description: {
+          en: "Layers of biscuits and rich chilled cream with condensed milk, topped with crushed biscuits",
+          ar: "طبقات من البسكويت والكريمة الباردة الغنية بالحليب المكثف، يعلوها بسكويت مطحون.",
+        },
+        price: 22,
+        image: signatureCup.url,
+        favourite: true,
+      },
+      {
+        id: "berry-cheesecake",
         name: { en: "Berry Cheesecake", ar: "تشيز كيك التوت" },
-        description: { en: "Crushed biscuit base, rich cheesecake cream and berry sauce.", ar: "قاعدة بسكويت مطحون، كريمة تشيز كيك غنية وصوص التوت." },
+        description: {
+          en: "A layer of crushed biscuit, topped with rich cheesecake cream, and decorated with delicious berry sauce.",
+          ar: "طبقة من البسكويت المطحون، تعلوها كريمة التشيز كيك الغنية، ومزيّنة بصوص التوت اللذيذ.",
+        },
+        price: 21,
+        image: imgBerryCheesecake.url,
       },
       {
+        id: "mango-trifle",
         name: { en: "Mango Trifle", ar: "ترايفل المانجو" },
-        description: { en: "Soft mango cake and cream with mango sauce and fresh mango pieces.", ar: "كيكة مانجو طرية وكريمة مع صوص المانجو وقطع المانجو." },
+        description: {
+          en: "Layers of soft mango cake and rich cream, topped with a layer of mango sauce and delicious mango pieces.",
+          ar: "طبقات من كيك المانجو الطري والكريمة الغنية، تعلوها طبقة من صوص المانجو وقطع المانجو اللذيذة.",
+        },
+        price: 21,
+        image: imgMangoTrifle.url,
       },
       {
+        id: "new-york-cookies",
+        name: { en: "New York Cookies (The Trend)", ar: "كوكيز نيويورك (الترند)" },
+        description: {
+          en: "Rich double chocolate cookies with smooth ice cream and crunchy bits, topped with a delicious chocolate sauce.",
+          ar: "كوكيز دبل شوكولاتة غني مع آيس كريم ناعم وقطع مقرمشة، يعلوه صوص شوكولاتة لذيذ.",
+        },
+        price: 20,
+        image: imgNewYorkCookies.url,
+      },
+      {
+        id: "scoop-cookies",
         name: { en: "Scoop Cookies", ar: "سكوب كوكيز" },
-        description: { en: "Soft cookie topped with rich chocolate and a crispy crunch.", ar: "كوكيز طري تعلوه الشوكولاتة الغنية وقرمشة لذيذة." },
+        description: {
+          en: "A layer of soft cookies, topped with rich chocolate and crispy crunch.",
+          ar: "طبقة من الكوكيز الطري، تعلوها الشوكولاتة الغنية والكرنش المقرمش.",
+        },
+        price: 19,
+        image: imgScoopCookies.url,
       },
       {
+        id: "magic-pecan",
         name: { en: "Magic Pecan", ar: "ماجيك بيكان" },
-        description: { en: "Crunchy biscuit pieces loaded with pecans and almonds.", ar: "قطع بسكويت مقرمشة غنية بالبيكان واللوز." },
+        description: {
+          en: "Pieces of biscuit rich in pecans and almonds, with a crunchy and delicious taste.",
+          ar: "قطع بسكويت غنية بالبيكان واللوز، بطعم مقرمش ولذيذ.",
+        },
+        price: 17,
+        image: imgMagicPecan.url,
       },
       {
+        id: "chocolate-doughnut",
         name: { en: "Chocolate Doughnut", ar: "دونات الشوكولاتة" },
-        description: { en: "Doughnut covered in dark and white Belgian chocolate.", ar: "دونات مغطاة بالشوكولاتة البلجيكية الداكنة والبيضاء." },
+        description: {
+          en: "Doughnut covered with dark and white belgian chocolate, and filled with strawberries and blueberries.",
+          ar: "دونات مغطاة بالشوكولاتة البلجيكية الداكنة والبيضاء، ومحشوة بالفراولة والتوت الأزرق.",
+        },
+        price: 17,
+        image: imgChocolateDoughnut.url,
+      },
+      {
+        id: "chocolate-cookies",
+        name: { en: "Chocolate Cookies", ar: "كوكيز الشوكولاتة" },
+        description: {
+          en: "Soft baked cookies, filled with rich chocolate.",
+          ar: "كوكيز مخبوز طري، محشو بالشوكولاتة الغنية.",
+        },
+        price: 13,
+        image: imgChocolateCookies.url,
+      },
+      {
+        id: "crunchy-caramel",
+        name: { en: "Crunchy Caramel", ar: "كرنشي كراميل" },
+        description: {
+          en: "Crispy crunch filled with caramel, and covered with a rich layer of chocolate.",
+          ar: "كرنش مقرمش محشو بالكراميل، ومغطى بطبقة غنية من الشوكولاتة.",
+        },
+        price: 10,
+        image: imgCrunchyCaramel.url,
       },
     ],
   },
 ];
+
+/** The item featured in the "In the spotlight" card on the home page. */
+export const SPOTLIGHT_ITEM_ID = "new-york-cookies";
 
 const pageMeta: Record<PageKey, { title: Localized; description: Localized }> = {
   home: {
@@ -227,15 +409,8 @@ const pageMeta: Record<PageKey, { title: Localized; description: Localized }> = 
   menu: {
     title: { en: "Menu — Fly Cup", ar: "المنيو — فلاي كب" },
     description: {
-      en: "V60 drip coffee, coffee of the day, hibiscus and desserts at Fly Cup in Jubail.",
+      en: "V60 drip coffee, coffee of the day, hibiscus, cakes and cookies at Fly Cup in Jubail, with prices.",
       ar: "قهوة V60 المقطّرة، قهوة اليوم، كركديه وحلى في فلاي كب بالجبيل.",
-    },
-  },
-  locations: {
-    title: { en: "Branches & opening hours — Fly Cup", ar: "الفروع وساعات العمل — فلاي كب" },
-    description: {
-      en: "Addresses, opening hours, phone numbers and directions for Fly Cup's Al-Balad and Al Fanateer branches in Jubail.",
-      ar: "عناوين وساعات عمل وأرقام واتجاهات فرعي فلاي كب في البلد والفناتير بالجبيل.",
     },
   },
 };

@@ -1,9 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-import { LocationsPage } from "@/components/site/LocationsPage";
-import { pageHead } from "@/lib/site-content";
-
+// The branches now live at the bottom of the home page; keep old links working.
 export const Route = createFileRoute("/ar/locations")({
-  head: () => pageHead("ar", "locations"),
-  component: () => <LocationsPage lang="ar" />,
+  beforeLoad: () => {
+    throw redirect({ to: "/ar", hash: "branches", statusCode: 301 });
+  },
 });

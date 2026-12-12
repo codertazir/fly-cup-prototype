@@ -1,11 +1,11 @@
 export type Lang = "en" | "ar";
-export type PageKey = "home" | "menu" | "locations";
+export type PageKey = "home" | "menu";
 export type Localized = Record<Lang, string>;
 
 /** Every page exists once per language; Arabic lives under /ar. */
 export const paths = {
-  en: { home: "/", menu: "/menu", locations: "/locations" },
-  ar: { home: "/ar", menu: "/ar/menu", locations: "/ar/locations" },
+  en: { home: "/", menu: "/menu" },
+  ar: { home: "/ar", menu: "/ar/menu" },
 } as const;
 
 export function langFromPath(pathname: string): Lang {
@@ -15,7 +15,6 @@ export function langFromPath(pathname: string): Lang {
 export function pageFromPath(pathname: string): PageKey {
   const rest = pathname.replace(/^\/ar(?=\/|$)/, "").replace(/\/+$/, "");
   if (rest === "/menu") return "menu";
-  if (rest === "/locations") return "locations";
   return "home";
 }
 
