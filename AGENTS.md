@@ -34,3 +34,6 @@ use the editor.
 - All visitor-facing copy, branch details and menu items live in `src/lib/site-content.ts` as `{ en, ar }` pairs; components never hard-code text. Why: one place to edit, and both languages stay in step.
 - Each page is a shared component in `src/components/site/` taking `lang`; English routes sit at the root and Arabic routes mirror them under `src/routes/ar/`. Add a page to `paths` in `src/lib/i18n.ts` and create both route files. Why: language is in the URL so it server-renders with the right `lang`/`dir` and is crawlable.
 - Photos are Lovable CDN pointers in `src/assets/*.asset.json`, imported and read via `.url`. Why: keeps media out of the repo.
+- The home page's sections are listed once in `homeSections` in `src/lib/site-content.ts`; the header and footer link to them by `id`, and each section in `HomePage.tsx` carries that `id`. Why: nav and page can't drift apart.
+- Menu items render through `MenuItemCard` and prices through `Price` (riyal sign from `CURRENCY_SIGN`, drawn by the "Saudi Riyal" font in `src/styles.css`). Why: one card layout and one currency format everywhere.
+- Entrance motion uses `Reveal` (scroll) or the `animate-fade-up` utility (page load); keep it subtle and respect reduced motion. Why: consistent animation across pages.

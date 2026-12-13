@@ -1,22 +1,22 @@
 import signatureCup from "@/assets/fly-cup-signature-cup.asset.json";
-import imgBerryCheesecake from "@/assets/menu/berry-cheesecake.asset.json";
-import imgChocolateCookies from "@/assets/menu/chocolate-cookies.asset.json";
-import imgChocolateDoughnut from "@/assets/menu/chocolate-doughnut.asset.json";
-import imgColdColombianV60 from "@/assets/menu/cold-colombian-v60.asset.json";
-import imgColdEthiopianV60 from "@/assets/menu/cold-ethiopian-v60.asset.json";
-import imgColdHibiscus from "@/assets/menu/cold-hibiscus.asset.json";
-import imgCrunchyCaramel from "@/assets/menu/crunchy-caramel.asset.json";
-import imgHotColombianV60 from "@/assets/menu/hot-colombian-v60.asset.json";
-import imgHotEthiopianV60 from "@/assets/menu/hot-ethiopian-v60.asset.json";
-import imgIcedCoffeeDay from "@/assets/menu/iced-coffee-day.asset.json";
-import imgKinderCake from "@/assets/menu/kinder-cake.asset.json";
-import imgLondonMatildaCaramelCake from "@/assets/menu/london-matilda-caramel-cake.asset.json";
-import imgMagicPecan from "@/assets/menu/magic-pecan.asset.json";
-import imgMangoTrifle from "@/assets/menu/mango-trifle.asset.json";
-import imgNewYorkCookies from "@/assets/menu/new-york-cookies.asset.json";
-import imgPecanCake from "@/assets/menu/pecan-cake.asset.json";
-import imgScoopCookies from "@/assets/menu/scoop-cookies.asset.json";
-import imgTodaysCoffee from "@/assets/menu/todays-coffee.asset.json";
+import imgBerryCheesecake from "@/assets/menu/berry-cheesecake.jpg.asset.json";
+import imgChocolateCookies from "@/assets/menu/chocolate-cookies.jpg.asset.json";
+import imgChocolateDoughnut from "@/assets/menu/chocolate-doughnut.jpg.asset.json";
+import imgColdColombianV60 from "@/assets/menu/cold-colombian-v60.jpg.asset.json";
+import imgColdEthiopianV60 from "@/assets/menu/cold-ethiopian-v60.jpg.asset.json";
+import imgColdHibiscus from "@/assets/menu/cold-hibiscus.jpg.asset.json";
+import imgCrunchyCaramel from "@/assets/menu/crunchy-caramel.jpg.asset.json";
+import imgHotColombianV60 from "@/assets/menu/hot-colombian-v60.jpg.asset.json";
+import imgHotEthiopianV60 from "@/assets/menu/hot-ethiopian-v60.jpg.asset.json";
+import imgIcedCoffeeDay from "@/assets/menu/iced-coffee-day.jpg.asset.json";
+import imgKinderCake from "@/assets/menu/kinder-cake.jpg.asset.json";
+import imgLondonMatildaCaramelCake from "@/assets/menu/london-matilda-caramel-cake.jpg.asset.json";
+import imgMagicPecan from "@/assets/menu/magic-pecan.jpg.asset.json";
+import imgMangoTrifle from "@/assets/menu/mango-trifle.jpg.asset.json";
+import imgNewYorkCookies from "@/assets/menu/new-york-cookies.jpg.asset.json";
+import imgPecanCake from "@/assets/menu/pecan-cake.jpg.asset.json";
+import imgScoopCookies from "@/assets/menu/scoop-cookies.jpg.asset.json";
+import imgTodaysCoffee from "@/assets/menu/todays-coffee.jpg.asset.json";
 import type { Lang, Localized, PageKey } from "./i18n";
 
 export const INSTAGRAM_URL = "https://www.instagram.com/fly_cup7/";
@@ -46,6 +46,15 @@ export const ui = {
   viewFullMenu: { en: "View full menu", ar: "تصفّح المنيو كاملاً" },
   calories: { en: "Calories", ar: "سعرة حرارية" },
   menuCategories: { en: "Menu categories", ar: "أقسام المنيو" },
+  logoAlt: { en: "Fly Cup logo", ar: "شعار فلاي كب" },
+  heroImageAlt: { en: "A Fly Cup cup being topped with cream", ar: "كوب فلاي كب يُملأ بالكريمة" },
+  signAlt: { en: "Fly Cup sign reading Take it on the fly", ar: "لوحة فلاي كب" },
+  galleryAlt: {
+    grinder: { en: "Barista grinding coffee beans at Fly Cup", ar: "باريستا يطحن البن في فلاي كب" },
+    chocolate: { en: "Melted chocolate for Fly Cup desserts", ar: "شوكولاتة ذائبة لحلى فلاي كب" },
+    storefront: { en: "Fly Cup storefront", ar: "واجهة فلاي كب" },
+  },
+  footerOrder: { en: "Order", ar: "اطلب" },
   footerExplore: { en: "Explore", ar: "تصفّح" },
   footerRights: { en: "© Fly Cup. All rights reserved.", ar: "© فلاي كب. جميع الحقوق محفوظة." },
   switchLabel: { en: "العربية", ar: "English" },
@@ -97,10 +106,6 @@ export const ui = {
   menuNote: {
     en: "Prices are in Saudi riyals (\u20C1). Items and prices can differ between branches; ask at the counter for today's selection.",
     ar: "الأسعار بالريال السعودي. قد تختلف الأصناف والأسعار بين الفروع، واسأل عن أصناف اليوم عند الكاشير.",
-  },
-  locationsText: {
-    en: "Both branches serve the same coffee and desserts. Friday mornings we open after prayers.",
-    ar: "نفس القهوة ونفس الحلى في الفرعين. يوم الجمعة نفتح بعد الصلاة.",
   },
   footerTagline: { en: "Take it on the fly.", ar: "قهوتك على الطاير." },
   footerCity: { en: "Jubail, Saudi Arabia", ar: "الجبيل، المملكة العربية السعودية" },

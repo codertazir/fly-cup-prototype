@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Bike, Instagram } from "lucide-react";
+import { ArrowRight, Bike, Instagram, Sparkles } from "lucide-react";
 
 import chocolate from "@/assets/fly-cup-chocolate.asset.json";
 import grinder from "@/assets/fly-cup-grinder.asset.json";
@@ -7,49 +7,55 @@ import sign from "@/assets/fly-cup-sign.asset.json";
 import cup from "@/assets/fly-cup-signature-cup.asset.json";
 import storefront from "@/assets/fly-cup-storefront.asset.json";
 import { paths, type Lang } from "@/lib/i18n";
-import { branches, DELIVERY_URL, INSTAGRAM_HANDLE, INSTAGRAM_URL, menu, ui } from "@/lib/site-content";
+import {
+  branches,
+  DELIVERY_URL,
+  INSTAGRAM_HANDLE,
+  INSTAGRAM_URL,
+  menu,
+  SPOTLIGHT_ITEM_ID,
+  ui,
+} from "@/lib/site-content";
 import { BranchCard } from "./BranchCard";
-import { PaperPlane, Wave } from "./PaperPlane";
-
-const galleryAlt = {
-  grinder: { en: "Barista grinding coffee beans at Fly Cup", ar: "باريستا يطحن البن في فلاي كب" },
-  chocolate: { en: "Melted chocolate for Fly Cup desserts", ar: "شوكولاتة ذائبة لحلى فلاي كب" },
-  storefront: { en: "Fly Cup storefront", ar: "واجهة فلاي كب" },
-  sign: { en: "Fly Cup sign reading Take it on the fly", ar: "لوحة فلاي كب" },
-};
+import { MenuItemCard, Price } from "./MenuItemCard";
+import { PaperPlane } from "./PaperPlane";
+import { Reveal } from "./Reveal";
 
 export function HomePage({ lang }: { lang: Lang }) {
   const p = paths[lang];
-  const favourites = menu.flatMap((c) => c.items).filter((i) => i.favourite);
+  const allItems = menu.flatMap((c) => c.items);
+  const favourites = allItems.filter((i) => i.favourite);
+  const spotlight = allItems.find((i) => i.id === SPOTLIGHT_ITEM_ID);
   const gallery = [
-    { src: grinder.url, alt: galleryAlt.grinder[lang] },
-    { src: chocolate.url, alt: galleryAlt.chocolate[lang] },
-    { src: storefront.url, alt: galleryAlt.storefront[lang] },
-    { src: sign.url, alt: galleryAlt.sign[lang] },
+    { src: grinder.url, alt: ui.galleryAlt.grinder[lang] },
+    { src: chocolate.url, alt: ui.galleryAlt.chocolate[lang] },
+    { src: storefront.url, alt: ui.galleryAlt.storefront[lang] },
+    { src: sign.url, alt: ui.signAlt[lang] },
   ];
 
   return (
     <main>
-      {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-14 pb-16 sm:px-6 md:grid-cols-[1.15fr_0.85fr] md:pt-20 md:pb-24">
+      {/* Hero: fills the screen under the top bar */}
+      <section className="relative flex min-h-[calc(100svh-4rem)] flex-col overflow-hidden">
+        <div className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-10 px-4 py-10 sm:px-6 md:grid-cols-[1.15fr_0.85fr]">
           <div>
-            <p className="text-sm font-semibold tracking-wide text-clay uppercase">
+            <p className="animate-fade-up text-sm font-semibold tracking-wide text-clay uppercase">
               {ui.heroEyebrow[lang]}
             </p>
-            <h1 className="mt-4 font-display text-5xl leading-[1.05] font-semibold text-primary sm:text-6xl lg:text-7xl">
+            <h1 className="mt-4 animate-fade-up font-display text-5xl leading-[1.05] font-semibold text-primary [animation-delay:120ms] sm:text-6xl lg:text-7xl">
               {ui.heroTitle[lang]}
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+            <p className="mt-6 max-w-xl animate-fade-up text-lg leading-relaxed text-muted-foreground [animation-delay:240ms]">
               {ui.heroText[lang]}
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex animate-fade-up flex-wrap gap-3 [animation-delay:360ms]">
               <Link
-                to={p.locations}
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-medium text-primary-foreground shadow-soft transition-colors hover:bg-primary/90"
+                to={p.home}
+                hash="branches"
+                className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-medium text-primary-foreground shadow-soft transition-colors hover:bg-primary/90"
               >
                 {ui.ctaBranches[lang]}
-                <ArrowRight className="size-4 rtl:rotate-180" />
+                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
               </Link>
               <Link
                 to={p.menu}
@@ -60,129 +66,140 @@ export function HomePage({ lang }: { lang: Lang }) {
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-xs md:max-w-sm">
-            <div className="absolute -inset-x-6 -bottom-6 top-16 -z-10 rounded-t-full bg-secondary" />
+          <div className="relative mx-auto hidden w-full max-w-[19rem] animate-fade-up [animation-delay:300ms] md:block">
+            <div className="absolute -inset-x-6 top-16 -bottom-6 -z-10 rounded-t-full bg-secondary" />
             <svg
               viewBox="0 0 200 120"
               fill="none"
               aria-hidden="true"
-              className="absolute -top-10 -left-10 hidden w-44 md:block text-primary/50 rtl:-right-10 rtl:left-auto rtl:-scale-x-100"
+              className="absolute -top-10 -left-10 w-44 text-primary/50 rtl:-right-10 rtl:left-auto rtl:-scale-x-100"
             >
               <path d="M4 110C40 40 110 100 120 60S150 20 190 14" stroke="currentColor" strokeWidth="2" strokeDasharray="5 7" strokeLinecap="round" />
             </svg>
-            <PaperPlane className="absolute -top-14 left-28 z-10 hidden h-10 w-12 md:block text-primary rtl:right-28 rtl:left-auto rtl:-scale-x-100" />
+            <div className="absolute -top-14 left-28 z-10 animate-float rtl:right-28 rtl:left-auto">
+              <PaperPlane className="h-10 w-12 text-primary rtl:-scale-x-100" />
+            </div>
             <img
               src={cup.url}
-              alt={lang === "ar" ? "كوب فلاي كب يُملأ بالكريمة" : "A Fly Cup cup being topped with cream"}
+              alt={ui.heroImageAlt[lang]}
               width={360}
-              height={640}
+              height={480}
               fetchPriority="high"
-              className="aspect-[3/4] w-full rounded-t-full rounded-b-3xl object-cover shadow-lift"
+              className="aspect-[3/4] max-h-[58svh] w-full rounded-t-full rounded-b-3xl object-cover shadow-lift"
             />
           </div>
         </div>
-        <Wave className="h-5 w-full text-primary/30" />
+
+        <Link
+          to={p.home}
+          hash="spotlight"
+          className="mx-auto mb-6 flex animate-fade-up flex-col items-center gap-2 text-xs font-medium tracking-[0.2em] text-primary/70 uppercase transition-colors [animation-delay:700ms] hover:text-primary rtl:tracking-normal"
+        >
+          {ui.scroll[lang]}
+          <span className="relative block h-10 w-px overflow-hidden bg-primary/20">
+            <span className="absolute inset-x-0 top-0 h-1/3 animate-scroll-line bg-primary" />
+          </span>
+        </Link>
       </section>
 
+      {/* Spotlight */}
+      {spotlight && (
+        <section id="spotlight" className="scroll-mt-20 px-4 py-12 sm:px-6 md:py-16">
+          <Reveal className="mx-auto max-w-6xl">
+            <div className="grid overflow-hidden rounded-[2rem] bg-primary text-primary-foreground shadow-lift md:grid-cols-2">
+              <div className="group overflow-hidden">
+                <img
+                  src={spotlight.image}
+                  alt={spotlight.name[lang]}
+                  width={640}
+                  height={640}
+                  loading="lazy"
+                  className="aspect-[4/3] size-full object-cover transition-transform duration-700 group-hover:scale-105 md:aspect-auto md:max-h-[26rem]"
+                />
+              </div>
+              <div className="flex flex-col justify-center p-7 sm:p-10">
+                <p className="inline-flex items-center gap-2 text-sm font-semibold tracking-wide uppercase opacity-80">
+                  <Sparkles className="size-4" />
+                  {ui.spotlightEyebrow[lang]}
+                </p>
+                <h2 className="mt-4 font-display text-3xl leading-tight font-semibold sm:text-4xl">
+                  {spotlight.name[lang]}
+                </h2>
+                <p className="mt-4 max-w-md text-lg leading-relaxed opacity-85">
+                  {spotlight.description[lang]}
+                </p>
+                <div className="mt-7 flex flex-wrap items-center gap-5">
+                  <Price value={spotlight.price} className="font-display text-3xl font-semibold" />
+                  <Link
+                    to={p.menu}
+                    hash={spotlight.id}
+                    className="group inline-flex items-center gap-2 rounded-full bg-primary-foreground px-6 py-3 font-medium text-primary transition-transform duration-300 hover:-translate-y-0.5"
+                  >
+                    {ui.spotlightCta[lang]}
+                    <ArrowRight className="size-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </section>
+      )}
+
       {/* Facts */}
-      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 pb-14 sm:px-6">
         <dl className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4">
-          {ui.facts.map((f) => (
-            <div key={f.label.en}>
+          {ui.facts.map((f, i) => (
+            <Reveal key={f.label.en} delay={i * 80}>
               <dd className="font-display text-3xl font-semibold text-primary sm:text-4xl">
                 {f.value[lang]}
               </dd>
               <dt className="mt-1 text-sm text-muted-foreground">{f.label[lang]}</dt>
-            </div>
+            </Reveal>
           ))}
         </dl>
       </section>
 
-      {/* Favourites */}
-      <section className="bg-secondary/60">
+      {/* Menu preview: a few cards fading into a strong blur */}
+      <section id="menu" className="scroll-mt-16 bg-secondary/60">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h2 className="font-display text-3xl font-semibold text-primary sm:text-4xl">
-                {ui.favouritesTitle[lang]}
-              </h2>
-              <p className="mt-2 text-muted-foreground">{ui.favouritesText[lang]}</p>
+          <Reveal>
+            <h2 className="font-display text-3xl font-semibold text-primary sm:text-4xl">
+              {ui.favouritesTitle[lang]}
+            </h2>
+            <p className="mt-2 text-muted-foreground">{ui.favouritesText[lang]}</p>
+          </Reveal>
+          <Reveal className="relative mt-10 max-h-[36rem] overflow-hidden rounded-3xl md:max-h-[27rem]">
+            <ul className="grid gap-4 md:grid-cols-2">
+              {favourites.map((item) => (
+                <li key={item.id}>
+                  <MenuItemCard item={item} lang={lang} />
+                </li>
+              ))}
+            </ul>
+            <div className="blur-fade pointer-events-none absolute inset-x-0 bottom-0 h-[72%]" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
             </div>
-            <Link
-              to={p.menu}
-              className="inline-flex items-center gap-2 font-medium text-primary underline-offset-4 hover:underline"
-            >
-              {ui.fullMenu[lang]}
-              <ArrowRight className="size-4 rtl:rotate-180" />
-            </Link>
-          </div>
-          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {favourites.map((item) => (
-              <li key={item.name.en} className="rounded-3xl bg-card p-6 shadow-soft">
-                <h3 className="font-display text-xl font-semibold text-primary">{item.name[lang]}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {item.description[lang]}
-                </p>
-                {item.price !== undefined && (
-                  <p className="mt-4 text-sm font-semibold text-clay">
-                    {item.price} {ui.currency[lang]}
-                  </p>
-                )}
-              </li>
-            ))}
-          </ul>
+            <div className="absolute inset-x-0 bottom-0 flex justify-center pb-8">
+              <Link
+                to={p.menu}
+                className="group inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 font-medium text-primary-foreground shadow-lift transition-transform duration-300 hover:-translate-y-0.5"
+              >
+                {ui.viewFullMenu[lang]}
+                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* Car-side */}
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 md:py-24">
-        <img
-          src={sign.url}
-          alt={galleryAlt.sign[lang]}
-          width={361}
-          height={640}
-          loading="lazy"
-          className="mx-auto aspect-[4/5] w-full max-w-sm rounded-3xl object-cover shadow-lift"
-        />
-        <div>
-          <PaperPlane className="h-9 w-11 text-clay rtl:-scale-x-100" />
-          <h2 className="mt-5 font-display text-3xl leading-tight font-semibold text-primary sm:text-4xl">
-            {ui.carTitle[lang]}
-          </h2>
-          <p className="mt-4 max-w-md text-lg leading-relaxed text-muted-foreground">
-            {ui.carText[lang]}
-          </p>
-          <p className="mt-6 max-w-md text-muted-foreground">{ui.deliveryText[lang]}</p>
-          <a
-            href={DELIVERY_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-4 inline-flex items-center gap-2 rounded-full bg-clay px-6 py-3 font-medium text-primary-foreground shadow-soft transition-opacity hover:opacity-90"
-          >
-            <Bike className="size-4" />
-            {ui.orderDelivery[lang]}
-          </a>
-        </div>
-      </section>
-
-      {/* Branches */}
-      <section className="border-t border-border">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
-          <h2 className="font-display text-3xl font-semibold text-primary sm:text-4xl">
-            {ui.branchesTitle[lang]}
-          </h2>
-          <p className="mt-2 text-muted-foreground">{ui.branchesText[lang]}</p>
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {branches.map((b) => (
-              <BranchCard key={b.id} branch={b} lang={lang} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Gallery */}
-      <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
-        <div className="flex flex-wrap items-end justify-between gap-4">
+      {/* Instagram */}
+      <section id="instagram" className="mx-auto max-w-6xl scroll-mt-16 px-4 py-16 sm:px-6 md:py-20">
+        <Reveal className="flex flex-wrap items-end justify-between gap-4">
           <h2 className="font-display text-3xl font-semibold text-primary sm:text-4xl">
             {ui.galleryTitle[lang]}
           </h2>
@@ -196,18 +213,76 @@ export function HomePage({ lang }: { lang: Lang }) {
             <span>{ui.follow[lang]}</span>
             <span dir="ltr">{INSTAGRAM_HANDLE}</span>
           </a>
-        </div>
+        </Reveal>
         <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
-          {gallery.map((g) => (
-            <a key={g.src} href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="group block overflow-hidden rounded-2xl">
-              <img
-                src={g.src}
-                alt={g.alt}
-                loading="lazy"
-                className="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-            </a>
+          {gallery.map((g, i) => (
+            <Reveal key={g.src} delay={i * 80}>
+              <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="group block overflow-hidden rounded-2xl bg-secondary">
+                <img
+                  src={g.src}
+                  alt={g.alt}
+                  width={400}
+                  height={500}
+                  loading="lazy"
+                  className="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </a>
+            </Reveal>
           ))}
+        </div>
+      </section>
+
+      {/* Order: car-side pickup and delivery */}
+      <section id="order" className="scroll-mt-16 border-t border-border">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 md:py-20">
+          <Reveal>
+            <img
+              src={sign.url}
+              alt={ui.signAlt[lang]}
+              width={361}
+              height={451}
+              loading="lazy"
+              className="mx-auto aspect-[4/5] w-full max-w-sm rounded-3xl object-cover shadow-lift"
+            />
+          </Reveal>
+          <Reveal delay={120}>
+            <PaperPlane className="h-9 w-11 animate-float text-clay rtl:-scale-x-100" />
+            <h2 className="mt-5 font-display text-3xl leading-tight font-semibold text-primary sm:text-4xl">
+              {ui.carTitle[lang]}
+            </h2>
+            <p className="mt-4 max-w-md text-lg leading-relaxed text-muted-foreground">
+              {ui.carText[lang]}
+            </p>
+            <p className="mt-6 max-w-md text-muted-foreground">{ui.deliveryText[lang]}</p>
+            <a
+              href={DELIVERY_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-4 inline-flex items-center gap-2 rounded-full bg-clay px-6 py-3 font-medium text-primary-foreground shadow-soft transition-[opacity,translate] duration-300 hover:-translate-y-0.5 hover:opacity-90"
+            >
+              <Bike className="size-4" />
+              {ui.orderDelivery[lang]}
+            </a>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Branches */}
+      <section id="branches" className="scroll-mt-16 bg-secondary/60">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
+          <Reveal>
+            <h2 className="font-display text-3xl font-semibold text-primary sm:text-4xl">
+              {ui.branchesTitle[lang]}
+            </h2>
+            <p className="mt-2 text-muted-foreground">{ui.branchesText[lang]}</p>
+          </Reveal>
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {branches.map((b, i) => (
+              <Reveal key={b.id} delay={i * 100}>
+                <BranchCard branch={b} lang={lang} />
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
     </main>

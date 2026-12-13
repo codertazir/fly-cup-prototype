@@ -1,40 +1,72 @@
 import { Link } from "@tanstack/react-router";
+import { Menu, X } from "lucide-react";
+import { useState } from "react";
 
 import { otherLang, paths, type Lang, type PageKey } from "@/lib/i18n";
-import { ui } from "@/lib/site-content";
-import { PaperPlane } from "./PaperPlane";
+import { homeSections, ui } from "@/lib/site-content";
+import { Logo } from "./Logo";
 
 export function SiteHeader({ lang, page }: { lang: Lang; page: PageKey }) {
   const p = paths[lang];
   const other = otherLang(lang);
+  const [open, setOpen] = useState(false);
   const linkClass =
-    "rounded-full px-3 py-1.5 text-sm font-medium text-foreground/80 transition-colors hover:text-foreground data-[status=active]:bg-secondary data-[status=active]:text-foreground";
+    "rounded-full px-3 py-1.5 text-sm font-medium text-foreground/75 transition-colors hover:bg-secondary hover:text-foreground";
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:px-6">
-        <Link to={p.home} className="flex shrink-0 items-center gap-2 text-primary">
-          <PaperPlane className="h-6 w-7" />
-          <span className="font-display text-xl font-semibold tracking-tight sm:text-2xl">
-            {ui.brand[lang]}
-          </span>
+      <div className="mx-auto grid h-16 max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 sm:px-6">
+        <Link
+          to={p.home}
+          onClick={() => setOpen(false)}
+          className="justify-self-start text-primary transition-transform duration-300 hover:scale-105"
+        >
+          <Logo lang={lang} className="h-11 align-middle" />
         </Link>
-        <nav className="flex items-center gap-0.5 sm:gap-2">
-          <Link to={p.menu} className={linkClass}>
-            {ui.nav.menu[lang]}
-          </Link>
-          <Link to={p.locations} className={linkClass}>
-            {ui.nav.locations[lang]}
-          </Link>
+        <nav className="hidden items-center gap-1 md:flex">
+          {homeSections.map((s) => (
+            <Link key={s.id} to={p.home} hash={s.id} className={linkClass}>
+              {s.label[lang]}
+            </Link>
+          ))}
+        </nav>
+        <span className="md:hidden" />
+        <div className="flex items-center gap-2 justify-self-end">
           <Link
             to={paths[other][page]}
             lang={other}
-            className="ms-1 rounded-full border border-primary/30 px-3 py-1.5 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+            className="rounded-full border border-primary/30 px-3 py-1.5 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
           >
             {ui.switchLabel[lang]}
           </Link>
-        </nav>
+          <button
+            type="button"
+            aria-label={ui.openNav[lang]}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+            className="inline-flex size-9 items-center justify-center rounded-full text-primary transition-colors hover:bg-secondary md:hidden"
+          >
+            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
+        </div>
       </div>
+      {open && (
+        <nav className="animate-fade-up border-t border-border/70 px-4 py-3 md:hidden">
+          <div className="flex flex-col items-center gap-1">
+            {homeSections.map((s) => (
+              <Link
+                key={s.id}
+                to={p.home}
+                hash={s.id}
+                onClick={() => setOpen(false)}
+                className={linkClass}
+              >
+                {s.label[lang]}
+              </Link>
+            ))}
+          </div>
+        </nav>
+      )}
     </header>
   );
 }

@@ -1,57 +1,94 @@
-import type { Lang } from "@/lib/i18n";
+import { Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+
+import { paths, type Lang } from "@/lib/i18n";
 import { DELIVERY_URL, menu, ui } from "@/lib/site-content";
-import { Wave } from "./PaperPlane";
+import { cn } from "@/lib/utils";
+import { MenuItemCard } from "./MenuItemCard";
+import { Reveal } from "./Reveal";
 
 export function MenuPage({ lang }: { lang: Lang }) {
-  return (
-    <main className="mx-auto max-w-4xl px-4 py-14 sm:px-6 md:py-20">
-      <h1 className="font-display text-5xl font-semibold text-primary sm:text-6xl">
-        {ui.menuTitle[lang]}
-      </h1>
-      <p className="mt-4 max-w-xl text-lg text-muted-foreground">{ui.menuText[lang]}</p>
-      <Wave className="mt-8 h-4 w-full text-primary/30" />
+  const [active, setActive] = useState<string>(menu[0]?.id ?? "");
 
-      <div className="mt-10 space-y-14">
+  // Highlight the tab of the category currently under the sticky bar.
+  useEffect(() => {
+    const onScroll = () => {
+      let current = menu[0]?.id ?? "";
+      for (const cat of menu) {
+        const el = document.getElementById(cat.id);
+        if (el && el.getBoundingClientRect().top <= 160) current = cat.id;
+      }
+      setActive(current);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <main>
+      <div className="mx-auto max-w-5xl px-4 pt-14 sm:px-6 md:pt-20">
+        <h1 className="animate-fade-up font-display text-5xl font-semibold text-primary sm:text-6xl">
+          {ui.menuTitle[lang]}
+        </h1>
+        <p className="mt-4 max-w-xl animate-fade-up text-lg text-muted-foreground [animation-delay:120ms]">
+          {ui.menuText[lang]}
+        </p>
+      </div>
+
+      <nav
+        aria-label={ui.menuCategories[lang]}
+        className="sticky top-16 z-30 mt-8 border-y border-border/70 bg-background/90 backdrop-blur-md"
+      >
+        <div className="mx-auto flex max-w-5xl gap-2 overflow-x-auto px-4 py-3 sm:px-6">
+          {menu.map((cat) => (
+            <Link
+              key={cat.id}
+              to={paths[lang].menu}
+              hash={cat.id}
+              className={cn(
+                "shrink-0 rounded-full px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors duration-300",
+                active === cat.id
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-secondary/70 text-secondary-foreground hover:bg-secondary",
+              )}
+            >
+              {cat.title[lang]}
+            </Link>
+          ))}
+        </div>
+      </nav>
+
+      <div className="mx-auto max-w-5xl space-y-14 px-4 py-12 sm:px-6">
         {menu.map((cat) => (
-          <section key={cat.id}>
+          <section key={cat.id} id={cat.id} className="scroll-mt-36">
             <h2 className="font-display text-3xl font-semibold text-clay">{cat.title[lang]}</h2>
-            <ul className="mt-6 divide-y divide-border">
-              {cat.items.map((item) => (
-                <li
-                  key={item.name.en}
-                  className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 py-4"
-                >
-                  <div className="min-w-0">
-                    <h3 className="font-display text-xl font-semibold text-primary">
-                      {item.name[lang]}
-                    </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                      {item.description[lang]}
-                    </p>
-                  </div>
-                  {item.price !== undefined && (
-                    <p className="shrink-0 font-semibold whitespace-nowrap text-primary">
-                      {item.price} <span className="text-xs font-normal">{ui.currency[lang]}</span>
-                    </p>
-                  )}
+            <ul className="mt-6 grid gap-4 lg:grid-cols-2">
+              {cat.items.map((item, i) => (
+                <li key={item.id}>
+                  <Reveal delay={(i % 2) * 80} className="h-full">
+                    <MenuItemCard item={item} lang={lang} />
+                  </Reveal>
                 </li>
               ))}
             </ul>
           </section>
         ))}
-      </div>
 
-      <p className="mt-12 rounded-2xl bg-secondary/70 p-5 text-sm text-secondary-foreground">
-        {ui.menuNote[lang]}
-      </p>
-      <a
-        href={DELIVERY_URL}
-        target="_blank"
-        rel="noreferrer"
-        className="mt-6 inline-flex items-center rounded-full bg-clay px-6 py-3 font-medium text-primary-foreground shadow-soft transition-opacity hover:opacity-90"
-      >
-        {ui.orderDelivery[lang]}
-      </a>
+        <div>
+          <p className="rounded-2xl bg-secondary/70 p-5 text-sm text-secondary-foreground">
+            {ui.menuNote[lang]}
+          </p>
+          <a
+            href={DELIVERY_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-6 inline-flex items-center rounded-full bg-clay px-6 py-3 font-medium text-primary-foreground shadow-soft transition-[opacity,translate] duration-300 hover:-translate-y-0.5 hover:opacity-90"
+          >
+            {ui.orderDelivery[lang]}
+          </a>
+        </div>
+      </div>
     </main>
   );
 }
