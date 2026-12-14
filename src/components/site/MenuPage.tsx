@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { Bike } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { paths, type Lang } from "@/lib/i18n";
@@ -27,13 +28,24 @@ export function MenuPage({ lang }: { lang: Lang }) {
 
   return (
     <main>
-      <div className="mx-auto max-w-5xl px-4 pt-14 sm:px-6 md:pt-20">
-        <h1 className="animate-fade-up font-display text-5xl font-semibold text-primary sm:text-6xl">
-          {ui.menuTitle[lang]}
-        </h1>
-        <p className="mt-4 max-w-xl animate-fade-up text-lg text-muted-foreground [animation-delay:120ms]">
-          {ui.menuText[lang]}
-        </p>
+      <div className="mx-auto flex max-w-5xl flex-wrap items-end justify-between gap-6 px-4 pt-14 sm:px-6 md:pt-20">
+        <div>
+          <h1 className="animate-fade-up font-display text-5xl font-semibold text-primary sm:text-6xl">
+            {ui.menuTitle[lang]}
+          </h1>
+          <p className="mt-4 max-w-xl animate-fade-up text-lg text-muted-foreground [animation-delay:120ms]">
+            {ui.menuText[lang]}
+          </p>
+        </div>
+        <a
+          href={DELIVERY_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex animate-fade-up items-center gap-2 rounded-full bg-primary px-6 py-3 font-medium text-primary-foreground shadow-soft transition-[background-color,translate] duration-300 [animation-delay:240ms] hover:-translate-y-0.5 hover:bg-primary/90"
+        >
+          <Bike className="size-4" />
+          {ui.orderDelivery[lang]}
+        </a>
       </div>
 
       <nav
@@ -75,19 +87,9 @@ export function MenuPage({ lang }: { lang: Lang }) {
           </section>
         ))}
 
-        <div>
-          <p className="rounded-2xl bg-secondary/70 p-5 text-sm text-secondary-foreground">
-            {ui.menuNote[lang]}
-          </p>
-          <a
-            href={DELIVERY_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-6 inline-flex items-center rounded-full bg-clay px-6 py-3 font-medium text-primary-foreground shadow-soft transition-[opacity,translate] duration-300 hover:-translate-y-0.5 hover:opacity-90"
-          >
-            {ui.orderDelivery[lang]}
-          </a>
-        </div>
+        <p className="rounded-2xl bg-secondary/70 p-5 text-sm text-secondary-foreground">
+          {ui.menuNote[lang]}
+        </p>
       </div>
     </main>
   );

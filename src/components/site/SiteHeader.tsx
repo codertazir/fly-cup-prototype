@@ -1,17 +1,49 @@
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { otherLang, paths, type Lang, type PageKey } from "@/lib/i18n";
 import { homeSections, ui } from "@/lib/site-content";
+import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
 
 export function SiteHeader({ lang, page }: { lang: Lang; page: PageKey }) {
   const p = paths[lang];
   const other = otherLang(lang);
   const [open, setOpen] = useState(false);
-  const linkClass =
-    "rounded-full px-3 py-1.5 text-sm font-medium text-foreground/75 transition-colors hover:bg-secondary hover:text-foreground";
+  const [current, setCurrent] = useState<string | null>(null);
+
+  // On the home page, mark the section currently under the top bar.
+  useEffect(() => {
+    if (page !== "home") return;
+    const onScroll = () => {
+      let found: string | null = null;
+      for (const s of homeSections) {
+        const el = document.getElementById(s.id);
+        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.35) found = s.id;
+      }
+      const last = homeSections[homeSections.length - 1];
+      const atEnd =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if (atEnd && window.scrollY > 0 && last) found = last.id;
+      setCurrent(found);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [page]);
+
+  const linkClass = (id: string) =>
+    cn(
+      "rounded-full px-3 py-1.5 text-sm font-medium transition-colors duration-300",
+      page === "home" && current === id
+        ? "bg-primary text-primary-foreground"
+        : "text-foreground/75 hover:bg-secondary hover:text-foreground",
+    );
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur-md">
@@ -25,7 +57,7 @@ export function SiteHeader({ lang, page }: { lang: Lang; page: PageKey }) {
         </Link>
         <nav className="hidden items-center gap-1 md:flex">
           {homeSections.map((s) => (
-            <Link key={s.id} to={p.home} hash={s.id} className={linkClass}>
+            <Link key={s.id} to={p.home} hash={s.id} className={linkClass(s.id)}>
               {s.label[lang]}
             </Link>
           ))}
@@ -59,7 +91,7 @@ export function SiteHeader({ lang, page }: { lang: Lang; page: PageKey }) {
                 to={p.home}
                 hash={s.id}
                 onClick={() => setOpen(false)}
-                className={linkClass}
+                className={linkClass(s.id)}
               >
                 {s.label[lang]}
               </Link>

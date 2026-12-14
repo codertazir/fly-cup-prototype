@@ -160,7 +160,7 @@ export function HomePage({ lang }: { lang: Lang }) {
       </section>
 
       {/* Menu preview: a few cards fading into a strong blur */}
-      <section id="menu" className="scroll-mt-16 bg-secondary/60">
+      <section id="menu" className="scroll-mt-16 overflow-hidden bg-secondary/60">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
           <Reveal>
             <h2 className="font-display text-3xl font-semibold text-primary sm:text-4xl">
@@ -168,15 +168,15 @@ export function HomePage({ lang }: { lang: Lang }) {
             </h2>
             <p className="mt-2 text-muted-foreground">{ui.favouritesText[lang]}</p>
           </Reveal>
-          <Reveal className="relative mt-10 max-h-[36rem] overflow-hidden rounded-3xl md:max-h-[27rem]">
-            <ul className="grid gap-4 md:grid-cols-2">
+          <Reveal className="relative mt-10">
+            <ul className="grid max-h-[36rem] gap-4 overflow-hidden [mask-image:linear-gradient(to_bottom,black_55%,transparent)] md:max-h-[27rem] md:grid-cols-2">
               {favourites.map((item) => (
                 <li key={item.id}>
                   <MenuItemCard item={item} lang={lang} />
                 </li>
               ))}
             </ul>
-            <div className="blur-fade pointer-events-none absolute inset-x-0 bottom-0 h-[72%]" aria-hidden="true">
+            <div className="blur-fade pointer-events-none absolute -inset-x-12 -bottom-12 h-[calc(72%+3rem)]" aria-hidden="true">
               <span />
               <span />
               <span />
@@ -184,7 +184,7 @@ export function HomePage({ lang }: { lang: Lang }) {
               <span />
               <span />
             </div>
-            <div className="absolute inset-x-0 bottom-0 flex justify-center pb-8">
+            <div className="absolute inset-x-0 bottom-0 flex justify-center pb-6">
               <Link
                 to={p.menu}
                 className="group inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 font-medium text-primary-foreground shadow-lift transition-transform duration-300 hover:-translate-y-0.5"
