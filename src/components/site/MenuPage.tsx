@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Bike } from "lucide-react";
+import { Bike, Info } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { paths, type Lang } from "@/lib/i18n";
@@ -35,6 +35,10 @@ export function MenuPage({ lang }: { lang: Lang }) {
           </h1>
           <p className="mt-4 max-w-xl animate-fade-up text-lg text-muted-foreground [animation-delay:120ms]">
             {ui.menuText[lang]}
+          </p>
+          <p className="mt-3 flex max-w-xl animate-fade-up items-start gap-2 text-sm text-muted-foreground [animation-delay:200ms]">
+            <Info className="mt-0.5 size-4 shrink-0 text-clay" aria-hidden="true" />
+            <span>{ui.menuNote[lang]}</span>
           </p>
         </div>
         <a
@@ -86,10 +90,6 @@ export function MenuPage({ lang }: { lang: Lang }) {
             </ul>
           </section>
         ))}
-
-        <p className="rounded-2xl bg-secondary/70 p-5 text-sm text-secondary-foreground">
-          {ui.menuNote[lang]}
-        </p>
       </div>
     </main>
   );

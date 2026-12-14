@@ -72,10 +72,10 @@ export const ui = {
     { value: { en: "4.7+", ar: "+4.7" }, label: { en: "Rating on Google", ar: "تقييمنا في قوقل" } },
     { value: { en: "To your car", ar: "لسيارتك" }, label: { en: "Order ahead, we bring it out", ar: "اطلب مسبقاً ونوصّله لك" } },
   ],
-  favouritesTitle: { en: "Favourites from the bar", ar: "الأكثر طلباً" },
+  favouritesTitle: { en: "A taste of the menu", ar: "لمحة من المنيو" },
   favouritesText: {
-    en: "A short list of what people come back for.",
-    ar: "قائمة قصيرة بما يعود الناس لأجله.",
+    en: "A few of our drinks and desserts. The full menu has the rest.",
+    ar: "بعض مشروباتنا وحلانا، والباقي في المنيو الكامل.",
   },
   carTitle: { en: "Order on your way. We hand it over at your car.", ar: "اطلب بدربك، وفي السيارة نسلّمك." },
   carText: {

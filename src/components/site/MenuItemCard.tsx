@@ -38,7 +38,7 @@ export function MenuItemCard({ item, lang }: { item: MenuItem; lang: Lang }) {
       </div>
       <Price
         value={item.price}
-        className="shrink-0 py-1 text-lg font-semibold whitespace-nowrap text-primary"
+        className="shrink-0 self-center text-lg font-semibold whitespace-nowrap text-primary"
       />
     </article>
   );
