@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Bike, Info } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { paths, type Lang } from "@/lib/i18n";
 import { DELIVERY_URL, menu, ui } from "@/lib/site-content";
@@ -25,6 +25,17 @@ export function MenuPage({ lang }: { lang: Lang }) {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Keep the current category's tab in view when the tabs overflow sideways.
+  const tabsRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const bar = tabsRef.current;
+    const tab = bar?.children[menu.findIndex((c) => c.id === active)];
+    if (!bar || !tab || bar.scrollWidth <= bar.clientWidth) return;
+    const b = bar.getBoundingClientRect();
+    const t = tab.getBoundingClientRect();
+    bar.scrollBy({ left: t.left + t.width / 2 - (b.left + b.width / 2), behavior: "smooth" });
+  }, [active]);
 
   return (
     <main>
@@ -56,7 +67,10 @@ export function MenuPage({ lang }: { lang: Lang }) {
         aria-label={ui.menuCategories[lang]}
         className="sticky top-16 z-30 mt-8 border-y border-border/70 bg-background/90 backdrop-blur-md"
       >
-        <div className="mx-auto flex max-w-5xl gap-2 overflow-x-auto px-4 py-3 sm:px-6">
+        <div
+          ref={tabsRef}
+          className="mx-auto flex max-w-5xl gap-2 overflow-x-auto px-4 py-3 [scrollbar-width:none] sm:px-6 [&::-webkit-scrollbar]:hidden"
+        >
           {menu.map((cat) => (
             <Link
               key={cat.id}

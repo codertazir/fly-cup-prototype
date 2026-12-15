@@ -37,18 +37,18 @@ export function HomePage({ lang }: { lang: Lang }) {
     <main>
       {/* Hero: fills the screen under the top bar */}
       <section className="relative flex min-h-[calc(100svh-4rem)] flex-col overflow-hidden">
-        <div className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-10 px-4 py-10 sm:px-6 md:grid-cols-[1.15fr_0.85fr]">
-          <div>
+        <div className="mx-auto grid w-full max-w-6xl flex-1 content-center items-center gap-8 px-4 py-8 sm:px-6 md:grid-cols-[1.15fr_0.85fr] md:gap-10 md:py-10">
+          <div className="text-center md:text-start">
             <p className="animate-fade-up text-sm font-semibold tracking-wide text-clay uppercase">
               {ui.heroEyebrow[lang]}
             </p>
             <h1 className="mt-4 animate-fade-up font-display text-5xl leading-[1.05] font-semibold text-primary [animation-delay:120ms] sm:text-6xl lg:text-7xl">
               {ui.heroTitle[lang]}
             </h1>
-            <p className="mt-6 max-w-xl animate-fade-up text-lg leading-relaxed text-muted-foreground [animation-delay:240ms]">
+            <p className="mx-auto mt-4 max-w-xl animate-fade-up text-base leading-relaxed sm:text-lg md:mx-0 md:mt-6 text-muted-foreground [animation-delay:240ms]">
               {ui.heroText[lang]}
             </p>
-            <div className="mt-8 flex animate-fade-up flex-wrap gap-3 [animation-delay:360ms]">
+            <div className="mt-7 flex animate-fade-up flex-wrap justify-center gap-3 [animation-delay:360ms] md:mt-8 md:justify-start">
               <Link
                 to={p.home}
                 hash="branches"
@@ -66,18 +66,18 @@ export function HomePage({ lang }: { lang: Lang }) {
             </div>
           </div>
 
-          <div className="relative mx-auto hidden w-full max-w-[19rem] animate-fade-up [animation-delay:300ms] md:block">
-            <div className="absolute -inset-x-6 top-16 -bottom-6 -z-10 rounded-t-full bg-secondary" />
+          <div className="relative order-first mx-auto w-full max-w-[min(11rem,21svh)] animate-fade-up md:order-none md:max-w-[19rem] md:[animation-delay:300ms]">
+            <div className="absolute -inset-x-4 top-10 -bottom-4 -z-10 md:-inset-x-6 md:top-16 md:-bottom-6 rounded-t-full bg-secondary" />
             <svg
               viewBox="0 0 200 120"
               fill="none"
               aria-hidden="true"
-              className="absolute -top-10 -left-10 w-44 text-primary/50 rtl:-right-10 rtl:left-auto rtl:-scale-x-100"
+              className="absolute -top-10 -left-10 hidden w-44 md:block text-primary/50 rtl:-right-10 rtl:left-auto rtl:-scale-x-100"
             >
               <path d="M4 110C40 40 110 100 120 60S150 20 190 14" stroke="currentColor" strokeWidth="2" strokeDasharray="5 7" strokeLinecap="round" />
             </svg>
-            <div className="absolute -top-14 left-28 z-10 animate-float rtl:right-28 rtl:left-auto">
-              <PaperPlane className="h-10 w-12 text-primary rtl:-scale-x-100" />
+            <div className="absolute -top-7 left-24 z-10 animate-float md:-top-14 md:left-28 rtl:right-24 rtl:left-auto md:rtl:right-28">
+              <PaperPlane className="h-8 w-10 text-primary md:h-10 md:w-12 rtl:-scale-x-100" />
             </div>
             <img
               src={cup.url}
@@ -85,7 +85,7 @@ export function HomePage({ lang }: { lang: Lang }) {
               width={360}
               height={480}
               fetchPriority="high"
-              className="aspect-[3/4] max-h-[58svh] w-full rounded-t-full rounded-b-3xl object-cover shadow-lift"
+              className="aspect-[3/4] max-h-[58svh] w-full rounded-t-[9.5rem] rounded-b-3xl object-cover shadow-lift"
             />
           </div>
         </div>
@@ -147,13 +147,17 @@ export function HomePage({ lang }: { lang: Lang }) {
 
       {/* Facts */}
       <section className="mx-auto max-w-6xl px-4 pb-14 sm:px-6">
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4">
+        <dl className="grid divide-y divide-border md:grid-cols-4 md:gap-x-6 md:divide-y-0">
           {ui.facts.map((f, i) => (
-            <Reveal key={f.label.en} delay={i * 80}>
-              <dd className="font-display text-3xl font-semibold text-primary sm:text-4xl">
+            <Reveal
+              key={f.label.en}
+              delay={i * 80}
+              className="flex items-baseline justify-between gap-4 py-4 md:block md:py-0"
+            >
+              <dd className="shrink-0 font-display text-2xl font-semibold text-primary md:text-4xl">
                 {f.value[lang]}
               </dd>
-              <dt className="mt-1 text-sm text-muted-foreground">{f.label[lang]}</dt>
+              <dt className="text-end text-sm text-muted-foreground md:mt-1 md:text-start">{f.label[lang]}</dt>
             </Reveal>
           ))}
         </dl>
@@ -235,7 +239,7 @@ export function HomePage({ lang }: { lang: Lang }) {
       {/* Order: car-side pickup and delivery */}
       <section id="order" className="scroll-mt-16 border-t border-border">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 md:py-20">
-          <Reveal>
+          <Reveal className="order-last md:order-first">
             <img
               src={sign.url}
               alt={ui.signAlt[lang]}
