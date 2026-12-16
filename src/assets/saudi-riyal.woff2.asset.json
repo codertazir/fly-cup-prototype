@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "b85ab65c-caaa-4b87-883f-8f812bb3f3c4",
-  "project_id": "e7038445-d13f-465f-a535-f1a2b93e9d60",
-  "url": "/__l5e/assets-v1/b85ab65c-caaa-4b87-883f-8f812bb3f3c4/saudi-riyal.woff2",
-  "r2_key": "a/v1/e7038445-d13f-465f-a535-f1a2b93e9d60/b85ab65c-caaa-4b87-883f-8f812bb3f3c4/saudi-riyal.woff2",
-  "original_filename": "saudi-riyal.woff2",
-  "size": 1268,
   "content_type": "font/woff2",
-  "created_at": "2026-12-12T10:11:05Z"
+  "created_at": "2026-12-12T10:11:05Z",
+  "original_filename": "saudi-riyal.woff2",
+  "project_id": "fc6004c2-ab13-4258-b518-57dd7b658b3f",
+  "r2_key": "a/v1/fc6004c2-ab13-4258-b518-57dd7b658b3f/b85ab65c-caaa-4b87-883f-8f812bb3f3c4/saudi-riyal.woff2",
+  "size": 1268,
+  "url": "/__l5e/assets-v1/b85ab65c-caaa-4b87-883f-8f812bb3f3c4/saudi-riyal.woff2",
+  "version": 1
 }

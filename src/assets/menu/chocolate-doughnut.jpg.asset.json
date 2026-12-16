@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "57338cef-4634-486a-8959-a370eb8721f4",
-  "project_id": "e7038445-d13f-465f-a535-f1a2b93e9d60",
-  "url": "/__l5e/assets-v1/57338cef-4634-486a-8959-a370eb8721f4/chocolate-doughnut.jpg",
-  "r2_key": "a/v1/e7038445-d13f-465f-a535-f1a2b93e9d60/57338cef-4634-486a-8959-a370eb8721f4/chocolate-doughnut.jpg",
-  "original_filename": "chocolate-doughnut.jpg",
-  "size": 36957,
   "content_type": "image/jpeg",
-  "created_at": "2026-12-12T10:11:02Z"
+  "created_at": "2026-12-12T10:11:02Z",
+  "original_filename": "chocolate-doughnut.jpg",
+  "project_id": "fc6004c2-ab13-4258-b518-57dd7b658b3f",
+  "r2_key": "a/v1/fc6004c2-ab13-4258-b518-57dd7b658b3f/57338cef-4634-486a-8959-a370eb8721f4/chocolate-doughnut.jpg",
+  "size": 36957,
+  "url": "/__l5e/assets-v1/57338cef-4634-486a-8959-a370eb8721f4/chocolate-doughnut.jpg",
+  "version": 1
 }

@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "1bac615d-5cca-4ed8-950e-6d840f2dcf87",
-  "project_id": "e7038445-d13f-465f-a535-f1a2b93e9d60",
-  "url": "/__l5e/assets-v1/1bac615d-5cca-4ed8-950e-6d840f2dcf87/chocolate-cookies.jpg",
-  "r2_key": "a/v1/e7038445-d13f-465f-a535-f1a2b93e9d60/1bac615d-5cca-4ed8-950e-6d840f2dcf87/chocolate-cookies.jpg",
-  "original_filename": "chocolate-cookies.jpg",
-  "size": 45103,
   "content_type": "image/jpeg",
-  "created_at": "2026-12-12T10:11:02Z"
+  "created_at": "2026-12-12T10:11:02Z",
+  "original_filename": "chocolate-cookies.jpg",
+  "project_id": "fc6004c2-ab13-4258-b518-57dd7b658b3f",
+  "r2_key": "a/v1/fc6004c2-ab13-4258-b518-57dd7b658b3f/1bac615d-5cca-4ed8-950e-6d840f2dcf87/chocolate-cookies.jpg",
+  "size": 45103,
+  "url": "/__l5e/assets-v1/1bac615d-5cca-4ed8-950e-6d840f2dcf87/chocolate-cookies.jpg",
+  "version": 1
 }

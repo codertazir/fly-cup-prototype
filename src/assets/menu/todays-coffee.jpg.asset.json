@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "9b4aa457-2baf-4954-8385-2482b183cf1c",
-  "project_id": "e7038445-d13f-465f-a535-f1a2b93e9d60",
-  "url": "/__l5e/assets-v1/9b4aa457-2baf-4954-8385-2482b183cf1c/todays-coffee.jpg",
-  "r2_key": "a/v1/e7038445-d13f-465f-a535-f1a2b93e9d60/9b4aa457-2baf-4954-8385-2482b183cf1c/todays-coffee.jpg",
-  "original_filename": "todays-coffee.jpg",
-  "size": 20240,
   "content_type": "image/jpeg",
-  "created_at": "2026-12-12T10:11:03Z"
+  "created_at": "2026-12-12T10:11:03Z",
+  "original_filename": "todays-coffee.jpg",
+  "project_id": "fc6004c2-ab13-4258-b518-57dd7b658b3f",
+  "r2_key": "a/v1/fc6004c2-ab13-4258-b518-57dd7b658b3f/9b4aa457-2baf-4954-8385-2482b183cf1c/todays-coffee.jpg",
+  "size": 20240,
+  "url": "/__l5e/assets-v1/9b4aa457-2baf-4954-8385-2482b183cf1c/todays-coffee.jpg",
+  "version": 1
 }
