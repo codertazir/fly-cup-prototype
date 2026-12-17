@@ -1,11 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Bike, Instagram, Sparkles } from "lucide-react";
 
-import chocolate from "@/assets/fly-cup-chocolate.asset.json";
-import grinder from "@/assets/fly-cup-grinder.asset.json";
-import sign from "@/assets/fly-cup-sign.asset.json";
-import cup from "@/assets/fly-cup-signature-cup.asset.json";
-import storefront from "@/assets/fly-cup-storefront.asset.json";
+import chocolate from "@/assets/fly-cup-chocolate";
+import grinder from "@/assets/fly-cup-grinder";
+import sign from "@/assets/fly-cup-sign";
+import cup from "@/assets/fly-cup-signature-cup";
+import storefront from "@/assets/fly-cup-storefront";
 import { paths, type Lang } from "@/lib/i18n";
 import {
   branches,
@@ -27,10 +27,10 @@ export function HomePage({ lang }: { lang: Lang }) {
   const favourites = allItems.filter((i) => i.favourite);
   const spotlight = allItems.find((i) => i.id === SPOTLIGHT_ITEM_ID);
   const gallery = [
-    { src: grinder.url, alt: ui.galleryAlt.grinder[lang] },
-    { src: chocolate.url, alt: ui.galleryAlt.chocolate[lang] },
-    { src: storefront.url, alt: ui.galleryAlt.storefront[lang] },
-    { src: sign.url, alt: ui.signAlt[lang] },
+    { src: grinder, alt: ui.galleryAlt.grinder[lang] },
+    { src: chocolate, alt: ui.galleryAlt.chocolate[lang] },
+    { src: storefront, alt: ui.galleryAlt.storefront[lang] },
+    { src: sign, alt: ui.signAlt[lang] },
   ];
 
   return (
@@ -80,7 +80,7 @@ export function HomePage({ lang }: { lang: Lang }) {
               <PaperPlane className="h-8 w-10 text-primary md:h-10 md:w-12 rtl:-scale-x-100" />
             </div>
             <img
-              src={cup.url}
+              src={cup}
               alt={ui.heroImageAlt[lang]}
               width={360}
               height={480}
@@ -241,7 +241,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 md:py-20">
           <Reveal className="order-last md:order-first">
             <img
-              src={sign.url}
+              src={sign}
               alt={ui.signAlt[lang]}
               width={361}
               height={451}
