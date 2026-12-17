@@ -1,11 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Bike, Instagram, Sparkles } from "lucide-react";
 
-import chocolate from "@/assets/fly-cup-chocolate";
-import grinder from "@/assets/fly-cup-grinder";
-import sign from "@/assets/fly-cup-sign";
-import cup from "@/assets/fly-cup-signature-cup";
-import storefront from "@/assets/fly-cup-storefront";
+import chocolate from "@/assets/fly-cup-chocolate.jpg";
+import grinder from "@/assets/fly-cup-grinder.jpg";
+import sign from "@/assets/fly-cup-sign.jpg";
+import cup from "@/assets/fly-cup-signature-cup.jpg";
+import storefront from "@/assets/fly-cup-storefront.jpg";
 import { paths, type Lang } from "@/lib/i18n";
 import {
   branches,
