@@ -1,22 +1,22 @@
-import signatureCup from "@/assets/fly-cup-signature-cup.asset.json";
-import imgBerryCheesecake from "@/assets/menu/berry-cheesecake.jpg.asset.json";
-import imgChocolateCookies from "@/assets/menu/chocolate-cookies.jpg.asset.json";
-import imgChocolateDoughnut from "@/assets/menu/chocolate-doughnut.jpg.asset.json";
-import imgColdColombianV60 from "@/assets/menu/cold-colombian-v60.jpg.asset.json";
-import imgColdEthiopianV60 from "@/assets/menu/cold-ethiopian-v60.jpg.asset.json";
-import imgColdHibiscus from "@/assets/menu/cold-hibiscus.jpg.asset.json";
-import imgCrunchyCaramel from "@/assets/menu/crunchy-caramel.jpg.asset.json";
-import imgHotColombianV60 from "@/assets/menu/hot-colombian-v60.jpg.asset.json";
-import imgHotEthiopianV60 from "@/assets/menu/hot-ethiopian-v60.jpg.asset.json";
-import imgIcedCoffeeDay from "@/assets/menu/iced-coffee-day.jpg.asset.json";
-import imgKinderCake from "@/assets/menu/kinder-cake.jpg.asset.json";
-import imgLondonMatildaCaramelCake from "@/assets/menu/london-matilda-caramel-cake.jpg.asset.json";
-import imgMagicPecan from "@/assets/menu/magic-pecan.jpg.asset.json";
-import imgMangoTrifle from "@/assets/menu/mango-trifle.jpg.asset.json";
-import imgNewYorkCookies from "@/assets/menu/new-york-cookies.jpg.asset.json";
-import imgPecanCake from "@/assets/menu/pecan-cake.jpg.asset.json";
-import imgScoopCookies from "@/assets/menu/scoop-cookies.jpg.asset.json";
-import imgTodaysCoffee from "@/assets/menu/todays-coffee.jpg.asset.json";
+import signatureCup from "@/assets/fly-cup-signature-cup.jpg";
+import imgBerryCheesecake from "@/assets/menu/berry-cheesecake.jpg";
+import imgChocolateCookies from "@/assets/menu/chocolate-cookies.jpg";
+import imgChocolateDoughnut from "@/assets/menu/chocolate-doughnut.jpg";
+import imgColdColombianV60 from "@/assets/menu/cold-colombian-v60.jpg";
+import imgColdEthiopianV60 from "@/assets/menu/cold-ethiopian-v60.jpg";
+import imgColdHibiscus from "@/assets/menu/cold-hibiscus.jpg";
+import imgCrunchyCaramel from "@/assets/menu/crunchy-caramel.jpg";
+import imgHotColombianV60 from "@/assets/menu/hot-colombian-v60.jpg";
+import imgHotEthiopianV60 from "@/assets/menu/hot-ethiopian-v60.jpg";
+import imgIcedCoffeeDay from "@/assets/menu/iced-coffee-day.jpg";
+import imgKinderCake from "@/assets/menu/kinder-cake.jpg";
+import imgLondonMatildaCaramelCake from "@/assets/menu/london-matilda-caramel-cake.jpg";
+import imgMagicPecan from "@/assets/menu/magic-pecan.jpg";
+import imgMangoTrifle from "@/assets/menu/mango-trifle.jpg";
+import imgNewYorkCookies from "@/assets/menu/new-york-cookies.jpg";
+import imgPecanCake from "@/assets/menu/pecan-cake.jpg";
+import imgScoopCookies from "@/assets/menu/scoop-cookies.jpg";
+import imgTodaysCoffee from "@/assets/menu/todays-coffee.jpg";
 import type { Lang, Localized, PageKey } from "./i18n";
 
 export const INSTAGRAM_URL = "https://www.instagram.com/fly_cup7/";
@@ -182,7 +182,7 @@ export const menu: MenuCategory[] = [
           ar: "قهوة مقطّرة من البن الإثيوبي، تُحضّر بعناية لإبراز نكهاتها المميزة.",
         },
         price: 17,
-        image: imgColdEthiopianV60.url,
+        image: imgColdEthiopianV60,
         favourite: true,
       },
       {
@@ -193,7 +193,7 @@ export const menu: MenuCategory[] = [
           ar: "قهوة مقطّرة من البن الكولومبي، بطعم متوازن ونكهة غنية.",
         },
         price: 17,
-        image: imgColdColombianV60.url,
+        image: imgColdColombianV60,
       },
       {
         id: "hot-ethiopian-v60",
@@ -203,7 +203,7 @@ export const menu: MenuCategory[] = [
           ar: "قهوة مقطّرة حارة من البن الإثيوبي، تُحضّر بعناية لإبراز نكهاتها المميزة.",
         },
         price: 16,
-        image: imgHotEthiopianV60.url,
+        image: imgHotEthiopianV60,
       },
       {
         id: "hot-colombian-v60",
@@ -213,7 +213,7 @@ export const menu: MenuCategory[] = [
           ar: "قهوة مقطّرة حارة من البن الكولومبي، بطعم متوازن ونكهة غنية.",
         },
         price: 16,
-        image: imgHotColombianV60.url,
+        image: imgHotColombianV60,
       },
     ],
   },
@@ -230,7 +230,7 @@ export const menu: MenuCategory[] = [
         },
         price: 12,
         calories: 10,
-        image: imgIcedCoffeeDay.url,
+        image: imgIcedCoffeeDay,
         favourite: true,
       },
     ],
@@ -247,7 +247,7 @@ export const menu: MenuCategory[] = [
           ar: "مشروب كركديه بارد ومنعش، ممزوج بنكهات مميزة تمنحه طعماً غنياً ومتوازناً.",
         },
         price: 17,
-        image: imgColdHibiscus.url,
+        image: imgColdHibiscus,
         favourite: true,
       },
     ],
@@ -265,7 +265,7 @@ export const menu: MenuCategory[] = [
         },
         price: 11,
         calories: 10,
-        image: imgTodaysCoffee.url,
+        image: imgTodaysCoffee,
       },
     ],
   },
@@ -281,7 +281,7 @@ export const menu: MenuCategory[] = [
           ar: "طبقات من كيك الشوكولاتة الطري، محشوة بالكريمة والكراميل، ومغطاة بالشوكولاتة الغنية.",
         },
         price: 25,
-        image: imgLondonMatildaCaramelCake.url,
+        image: imgLondonMatildaCaramelCake,
         favourite: true,
       },
       {
@@ -292,7 +292,7 @@ export const menu: MenuCategory[] = [
           ar: "طبقات من كيك البيكان الطري، محشوة بكريمة البيكان، وتعلوها طبقة غنية من البيكان واللوز.",
         },
         price: 24,
-        image: imgPecanCake.url,
+        image: imgPecanCake,
         favourite: true,
       },
       {
@@ -303,7 +303,7 @@ export const menu: MenuCategory[] = [
           ar: "طبقات من كيك الشوكولاتة الطري، محشوة بالكندر والبندق، وتعلوها طبقة غنية من الكندر.",
         },
         price: 23,
-        image: imgKinderCake.url,
+        image: imgKinderCake,
       },
       {
         id: "signature",
@@ -313,7 +313,7 @@ export const menu: MenuCategory[] = [
           ar: "طبقات من البسكويت والكريمة الباردة الغنية بالحليب المكثف، يعلوها بسكويت مطحون.",
         },
         price: 22,
-        image: signatureCup.url,
+        image: signatureCup,
         favourite: true,
       },
       {
@@ -324,7 +324,7 @@ export const menu: MenuCategory[] = [
           ar: "طبقة من البسكويت المطحون، تعلوها كريمة التشيز كيك الغنية، ومزيّنة بصوص التوت اللذيذ.",
         },
         price: 21,
-        image: imgBerryCheesecake.url,
+        image: imgBerryCheesecake,
       },
       {
         id: "mango-trifle",
@@ -334,7 +334,7 @@ export const menu: MenuCategory[] = [
           ar: "طبقات من كيك المانجو الطري والكريمة الغنية، تعلوها طبقة من صوص المانجو وقطع المانجو اللذيذة.",
         },
         price: 21,
-        image: imgMangoTrifle.url,
+        image: imgMangoTrifle,
       },
       {
         id: "new-york-cookies",
@@ -344,7 +344,7 @@ export const menu: MenuCategory[] = [
           ar: "كوكيز دبل شوكولاتة غني مع آيس كريم ناعم وقطع مقرمشة، يعلوه صوص شوكولاتة لذيذ.",
         },
         price: 20,
-        image: imgNewYorkCookies.url,
+        image: imgNewYorkCookies,
       },
       {
         id: "scoop-cookies",
@@ -354,7 +354,7 @@ export const menu: MenuCategory[] = [
           ar: "طبقة من الكوكيز الطري، تعلوها الشوكولاتة الغنية والكرنش المقرمش.",
         },
         price: 19,
-        image: imgScoopCookies.url,
+        image: imgScoopCookies,
       },
       {
         id: "magic-pecan",
@@ -364,7 +364,7 @@ export const menu: MenuCategory[] = [
           ar: "قطع بسكويت غنية بالبيكان واللوز، بطعم مقرمش ولذيذ.",
         },
         price: 17,
-        image: imgMagicPecan.url,
+        image: imgMagicPecan,
       },
       {
         id: "chocolate-doughnut",
@@ -374,7 +374,7 @@ export const menu: MenuCategory[] = [
           ar: "دونات مغطاة بالشوكولاتة البلجيكية الداكنة والبيضاء، ومحشوة بالفراولة والتوت الأزرق.",
         },
         price: 17,
-        image: imgChocolateDoughnut.url,
+        image: imgChocolateDoughnut,
       },
       {
         id: "chocolate-cookies",
@@ -384,7 +384,7 @@ export const menu: MenuCategory[] = [
           ar: "كوكيز مخبوز طري، محشو بالشوكولاتة الغنية.",
         },
         price: 13,
-        image: imgChocolateCookies.url,
+        image: imgChocolateCookies,
       },
       {
         id: "crunchy-caramel",
@@ -394,7 +394,7 @@ export const menu: MenuCategory[] = [
           ar: "كرنش مقرمش محشو بالكراميل، ومغطى بطبقة غنية من الشوكولاتة.",
         },
         price: 10,
-        image: imgCrunchyCaramel.url,
+        image: imgCrunchyCaramel,
       },
     ],
   },
